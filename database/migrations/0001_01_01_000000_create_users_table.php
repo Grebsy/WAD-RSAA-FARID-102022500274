@@ -13,11 +13,12 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
+            $table->string('username')->unique(); // Mengganti email dengan username
             $table->string('password');
-            $table->rememberToken();
+            
+            // PERBAIKAN DI SINI: Gunakan enum untuk pilihan role
+            $table->enum('role', ['admin', 'petugas'])->default('petugas'); 
+            
             $table->timestamps();
         });
 

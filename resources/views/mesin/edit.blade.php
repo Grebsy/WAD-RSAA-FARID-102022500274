@@ -2,17 +2,21 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Mesin - Sistem Operasional Laundry</title>
     <link rel="stylesheet" href="{{ asset('week1style.css') }}">
 </head>
 <body>
     <header>
         <h1>Edit Mesin</h1>
-        <nav>
+        <nav style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
             <ul>
                 <li><a href="{{ route('mesin.index') }}">Data Mesin</a></li>
                 <li><a href="{{ route('mesin.create') }}">Tambah Mesin</a></li>
             </ul>
+            <div style="font-size: 0.9rem; color: #fff; margin-right: 20px;">
+                Halo, <strong>{{ auth()->user()->name ?? auth()->user()->username }}</strong> (<span style="text-transform: uppercase;">{{ auth()->user()->role }}</span>)
+            </div>
         </nav>
     </header>
 
@@ -55,13 +59,13 @@
                 </div>
 
                 <button type="submit" class="btn-primary">Simpan Perubahan</button>
-                <a href="{{ route('mesin.index') }}" class="btn-delete" style="line-height: normal; display: inline-block; text-decoration: none;">Batal</a>
+                <a href="{{ route('mesin.index') }}" class="btn-delete" style="line-height: normal; display: inline-block; text-decoration: none; padding: 6px 12px; margin-left: 10px;">Batal</a>
             </form>
         </div>
     </main>
 
     <footer>
-        <p>2026 Sistem Operasional Laundry - Individu B (Modul Mesin & Peralatan)</p>
+        <p>&copy; 2026 Sistem Operasional Laundry - Individu B (Modul Mesin & Peralatan)</p>
     </footer>
 </body>
 </html>
